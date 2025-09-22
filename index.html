@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Dungeon Heroes - Roguelike RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Canvas Area -->
+        <div class="game-panel">
+            <canvas id="gameCanvas"></canvas>
+            <div class="game-ui">
+                <div class="floor-display">
+                    <span class="floor-label">Floor</span>
+                    <span class="floor-number" id="floor">1</span>
+                </div>
+                <div class="resources">
+                    <div class="gold-display">💰 <span id="gold">0</span></div>
+                    <div class="exp-display">⭐ <span id="exp">0</span></div>
+                </div>
+            </div>
+            <div class="floor-progress">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-text">
+                    <span id="enemiesKilled">0</span> / <span id="enemiesTotal">10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel" id="controlPanel">
+            <!-- Main Menu -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-tab="battle">⚔️ Battle</button>
+                <button class="tab-btn" data-tab="team">👥 Team</button>
+                <button class="tab-btn" data-tab="skills">📜 Skills</button>
+                <button class="tab-btn" data-tab="shop">🛒 Shop</button>
+            </div>
+
+            <!-- Battle Tab -->
+            <div class="tab-content active" id="battleTab">
+                <div class="battle-info">
+                    <div class="floor-status">
+                        <h3>Current Floor: <span id="currentFloor">1</span></h3>
+                        <p class="floor-modifiers" id="floorModifiers">Normal Floor</p>
+                    </div>
+                </div>
+                <div class="battle-controls">
+                    <button class="main-btn start-btn" id="startFloorBtn">🎮 Start Floor</button>
+                    <button class="main-btn retreat-btn" id="retreatBtn" disabled>🏃 Retreat</button>
+                </div>
+                <div class="speed-controls">
+                    <button class="control-btn" id="speedBtn">⚡ 1x</button>
+                    <button class="control-btn" id="pauseBtn">⏸️</button>
+                    <button class="control-btn" id="autoBtn">🔄 Auto: OFF</button>
+                </div>
+            </div>
+
+            <!-- Team Tab -->
+            <div class="tab-content" id="teamTab">
+                <div class="hero-grid" id="heroGrid">
+                    <!-- Heroes will be dynamically added here -->
+                </div>
+                <div class="team-stats">
+                    <div class="stat-item">
+                        <span>Team Power:</span>
+                        <span id="teamPower">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Team Level:</span>
+                        <span id="teamLevel">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div class="tab-content" id="skillsTab">
+                <div class="skill-tree">
+                    <div class="skill-category">
+                        <h4>Combat Skills</h4>
+                        <div class="skills-grid" id="combatSkills"></div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Passive Skills</h4>
+                        <div class="skills-grid" id="passiveSkills"></div>
+                    </div>
+                </div>
+                <div class="skill-points">
+                    Skill Points: <span id="skillPoints">0</span>
+                </div>
+            </div>
+
+            <!-- Shop Tab -->
+            <div class="tab-content" id="shopTab">
+                <div class="shop-items" id="shopItems">
+                    <!-- Shop items will be dynamically added -->
+                </div>
+                <button class="refresh-btn" id="refreshShop">🔄 Refresh (💰 10)</button>
+            </div>
+        </div>
+
+        <!-- Hero Detail Modal -->
+        <div class="modal" id="heroModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="hero-detail" id="heroDetail"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
