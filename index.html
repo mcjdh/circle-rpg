@@ -19,8 +19,8 @@
                     <span class="floor-number" id="floor">1</span>
                 </div>
                 <div class="resources">
-                    <div class="gold-display">💰 <span id="gold">0</span></div>
-                    <div class="exp-display">⭐ <span id="exp">0</span></div>
+                    <div class="gold-display">Gold: <span id="gold">0</span></div>
+                    <div class="exp-display">EXP: <span id="exp">0</span></div>
                 </div>
             </div>
             <div class="floor-progress">
@@ -35,10 +35,10 @@
         <div class="control-panel" id="controlPanel">
             <!-- Main Menu -->
             <div class="menu-tabs">
-                <button class="tab-btn active" data-tab="battle">⚔️ Battle</button>
-                <button class="tab-btn" data-tab="team">👥 Team</button>
-                <button class="tab-btn" data-tab="skills">📜 Skills</button>
-                <button class="tab-btn" data-tab="shop">🛒 Shop</button>
+                <button class="tab-btn active" data-tab="battle">Battle</button>
+                <button class="tab-btn" data-tab="team">Team</button>
+                <button class="tab-btn" data-tab="skills">Skills</button>
+                <button class="tab-btn" data-tab="shop">Shop</button>
             </div>
 
             <!-- Battle Tab -->
@@ -50,13 +50,17 @@
                     </div>
                 </div>
                 <div class="battle-controls">
-                    <button class="main-btn start-btn" id="startFloorBtn">🎮 Start Floor</button>
-                    <button class="main-btn retreat-btn" id="retreatBtn" disabled>🏃 Retreat</button>
+                    <button class="main-btn start-btn" id="startFloorBtn">Start Floor</button>
+                    <button class="main-btn retreat-btn" id="retreatBtn" disabled>Retreat</button>
                 </div>
                 <div class="speed-controls">
-                    <button class="control-btn" id="speedBtn">⚡ 1x</button>
-                    <button class="control-btn" id="pauseBtn">⏸️</button>
-                    <button class="control-btn" id="autoBtn">🔄 Auto: OFF</button>
+                    <button class="control-btn" id="pauseBtn">Pause</button>
+                    <button class="control-btn" id="autoBtn">Auto: OFF</button>
+                </div>
+                <div class="save-controls">
+                    <button class="control-btn save-btn" id="saveBtn">Save</button>
+                    <button class="control-btn reset-btn" id="resetBtn">Reset</button>
+                    <button class="control-btn perf-btn" id="perfBtn">Performance</button>
                 </div>
             </div>
 
@@ -74,6 +78,7 @@
                         <span>Team Level:</span>
                         <span id="teamLevel">1</span>
                     </div>
+                    <button class="control-btn" id="selectTeamBtn">⚔️ Select Active Team</button>
                 </div>
             </div>
 
@@ -99,7 +104,7 @@
                 <div class="shop-items" id="shopItems">
                     <!-- Shop items will be dynamically added -->
                 </div>
-                <button class="refresh-btn" id="refreshShop">🔄 Refresh (💰 10)</button>
+                <button class="refresh-btn" id="refreshShop">Refresh (Gold: 10)</button>
             </div>
         </div>
 
@@ -108,6 +113,19 @@
             <div class="modal-content">
                 <span class="close-modal">&times;</span>
                 <div class="hero-detail" id="heroDetail"></div>
+            </div>
+        </div>
+
+        <!-- Defeat Modal -->
+        <div class="modal" id="defeatModal">
+            <div class="modal-content">
+                <span class="close-modal" id="closeDefeatModal">&times;</span>
+                <div style="text-align: center; color: white;">
+                    <h2 style="color: #ef4444; margin-bottom: 15px;">Team Defeated!</h2>
+                    <p id="defeatMessage" style="margin-bottom: 20px;">Your team has been defeated on this floor.</p>
+                    <p style="margin-bottom: 20px; color: #9ca3af;">All heroes have been revived with 25% health.</p>
+                    <button class="main-btn start-btn" id="defeatContinueBtn" style="margin: 0 auto;">Continue</button>
+                </div>
             </div>
         </div>
     </div>

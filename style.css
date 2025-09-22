@@ -246,6 +246,13 @@ body {
     justify-content: center;
 }
 
+.save-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
 .control-btn {
     padding: 10px 20px;
     border: 1px solid rgba(255,255,255,0.2);
@@ -260,6 +267,21 @@ body {
 .control-btn:active {
     transform: scale(0.95);
     background: rgba(255,255,255,0.1);
+}
+
+.save-btn {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(21, 128, 61, 0.2));
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.2));
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.perf-btn {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(124, 58, 237, 0.2));
+    border-color: rgba(168, 85, 247, 0.4);
 }
 
 /* Team Tab */
@@ -299,6 +321,19 @@ body {
     color: white;
     font-weight: bold;
     font-size: 13px;
+}
+
+.ally-name-tier {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ally-tier {
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .hero-level {
